@@ -25,7 +25,22 @@ def them_vao_gio(ma_mon, so_luong):
     gio_hang[ma_mon] = so_luong_moi
     return True
 def xem_gio_hang():
- pass
+    if not gio_hang:
+        return 0
+    
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        mon_found = None
+        for item in mon:
+            if item["ma"] == ma_mon:
+                mon_found = item
+                break
+        if mon_found:
+            thanh_tien = so_luong * mon_found["gia"]
+            print(f"{mon_found['ten']} - Số lượng: {so_luong} - Thành tiền: {thanh_tien}đ")
+            tong_tien += thanh_tien
+            
+    return tong_tien
 def thanh_toan(tien_khach_dua):
  pass
 if __name__ == "__main__":
