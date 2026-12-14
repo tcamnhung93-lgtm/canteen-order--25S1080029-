@@ -42,6 +42,30 @@ def xem_gio_hang():
             
     return tong_tien
 def thanh_toan(tien_khach_dua):
- pass
+    if not gio_hang:
+        return -1
+    
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                tong_tien_mon += so_luong * item["gia"]
+                break
+                
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    
+    if tien_khach_dua < tong_phai_tra:
+        return -1
+        
+    # Trừ số lượng tồn kho của các món đã bán
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+                
+    tien_thua = tien_khach_dua - tong_phai_tra
+    gio_hang.clear()
+    return tien_thua
 if __name__ == "__main__":
  print("Đặt món căng tin")
