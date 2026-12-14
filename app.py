@@ -1,4 +1,4 @@
-PHI_DONG_GOI = 10000    # 1000* (9+1) theo MSSV: 25S10800029 
+PHI_DONG_GOI = 10000    # 1000*(9+1)  MSSV: 25S10800029 
 
 mon = [
  {"ma": "M01", "ten": "Bánh mì", "gia": 15000, "con_lai": 10},
@@ -7,7 +7,23 @@ mon = [
 ]
 gio_hang = {} # mã món -> số lượng trong giỏ
 def them_vao_gio(ma_mon, so_luong):
- pass
+    mon_found = None
+    for item in mon:
+        if item["ma"] == ma_mon:
+            mon_found = item
+            break
+    
+    if mon_found is None:
+        return False
+    
+    so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+    so_luong_moi = so_luong_hien_tai + so_luong
+    
+    if so_luong_moi > mon_found["con_lai"] or so_luong <= 0:
+        return False
+        
+    gio_hang[ma_mon] = so_luong_moi
+    return True
 def xem_gio_hang():
  pass
 def thanh_toan(tien_khach_dua):
