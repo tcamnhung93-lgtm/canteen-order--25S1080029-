@@ -68,4 +68,19 @@ def thanh_toan(tien_khach_dua):
     gio_hang.clear()
     return tien_thua
 if __name__ == "__main__":
- print("Đặt món căng tin")
+    print("=== ĐẶT MÓN CĂNG TIN ===")
+    print(f"Phí đóng gói: {PHI_DONG_GOI}đ")
+    
+    # 1. Thêm món vào giỏ
+    them_vao_gio("M01", 2)  # 2 * 15.000 = 30.000đ
+    them_vao_gio("M03", 1)  # 1 * 5.000 = 5.000đ
+    
+    # 2. Xem giỏ
+    print("\n--- Chi tiết giỏ hàng ---")
+    tong_mon = xem_gio_hang()
+    print(f"Tổng tiền món (chưa phí đóng gói): {tong_mon}đ")
+    
+    # 3. Thanh toán (Tổng = 35.000 + 10.000 = 45.000đ. Đưa 50.000đ -> Thừa 5.000đ)
+    tien_thua = thanh_toan(50000)
+    print(f"\nTiền thừa trả lại: {tien_thua}đ")
+print("Đặt món căng tin")
